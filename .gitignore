@@ -1,0 +1,8 @@
+.next
+node_modules
+.npm-cache
+out
+dist
+*.tsbuildinfo
+.env*.local
+dev-server*.log
