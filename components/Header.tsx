@@ -11,8 +11,8 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-medical-100/80 bg-white/90 backdrop-blur-xl">
-      <div className="section-shell flex h-20 items-center justify-between gap-4">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-medical-100/80 bg-white/92 backdrop-blur-xl">
+      <div className="section-shell flex h-16 items-center justify-between gap-4 sm:h-20">
         <Link
           aria-label="Medical Giss, ir al inicio"
           className="focus-ring rounded-xl"
@@ -21,7 +21,7 @@ export function Header() {
         >
           <Image
             alt="Medical Giss"
-            className="h-12 w-auto object-contain"
+            className="h-9 w-auto object-contain sm:h-12"
             priority
             src="/medical-giss-logo.png"
             width={142}
@@ -60,7 +60,7 @@ export function Header() {
       </div>
 
       {open ? (
-        <div className="border-t border-medical-100 bg-white lg:hidden">
+        <div className="border-t border-medical-100 bg-white/98 shadow-soft lg:hidden">
           <nav className="section-shell flex flex-col gap-1 py-4" aria-label="Navegacion movil">
             {navItems.map((item) => (
               <Link

@@ -16,6 +16,8 @@ import {
 
 const cartillaUrl =
   "https://www.medicalgiss.com.ar/wp-content/uploads/2025/02/MedicalGiss-Cartilla-de-Prestadores-05-02-2025.pdf";
+const heroImageUrl =
+  "https://images.pexels.com/photos/19957216/pexels-photo-19957216.jpeg?auto=compress&cs=tinysrgb&w=1800";
 
 export default function Home() {
   return (
@@ -23,6 +25,7 @@ export default function Home() {
       <Header />
       <main className="overflow-hidden">
         <Hero />
+        <QuickAccess />
         <Benefits />
         <PersonalManager />
         <Services />
@@ -40,67 +43,109 @@ export default function Home() {
 
 function Hero() {
   return (
-    <section id="inicio" className="mesh-bg pt-28">
-      <div className="section-shell grid min-h-[calc(100vh-5rem)] items-center gap-10 pb-16 lg:grid-cols-[1.02fr_0.98fr] lg:pb-20">
+    <section
+      id="inicio"
+      className="relative min-h-[760px] bg-medical-950 pt-16 text-white sm:min-h-[820px] sm:pt-20"
+    >
+      <Image
+        alt="Profesional de salud acompanando una consulta familiar"
+        className="object-cover object-[58%_center]"
+        fill
+        priority
+        sizes="100vw"
+        src={heroImageUrl}
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-medical-950/65 via-medical-900/35 to-medical-950/92 lg:bg-gradient-to-r lg:from-medical-950/92 lg:via-medical-900/62 lg:to-medical-950/20" />
+      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#f8fcff] to-transparent" />
+
+      <div className="section-shell relative z-10 flex min-h-[700px] flex-col justify-end pb-10 pt-10 sm:min-h-[740px] lg:justify-center lg:pb-24">
         <div className="max-w-3xl">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-aqua-200 bg-white/80 px-4 py-2 text-sm font-bold text-aqua-800 shadow-sm">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/14 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-aqua-100 backdrop-blur-md sm:text-sm">
             <Icon name="heart" className="h-4 w-4" />
-            Cobertura medica con acompanamiento real
+            Salud cercana en San Luis
           </div>
-          <h1 className="text-5xl font-bold leading-tight tracking-normal text-medical-900 sm:text-6xl lg:text-7xl">
+          <h1 className="max-w-4xl text-4xl font-bold leading-[1.04] tracking-normal text-white sm:text-6xl lg:text-7xl">
             Tus aportes tienen mas valor
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600 sm:text-xl">
+          <p className="mt-5 max-w-2xl text-base leading-7 text-white/88 sm:text-xl sm:leading-8">
             Cobertura medica con amplia red de prestadores, gestor personal y
             beneficios para vos y tu familia.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href="#afiliarme" icon="arrow">
+          <div className="mt-7 grid gap-3 sm:flex sm:flex-row">
+            <ButtonLink href="#afiliarme" icon="arrow" className="min-h-14 text-base">
               Quiero afiliarme
             </ButtonLink>
-            <ButtonLink href="#beneficios" variant="secondary">
+            <ButtonLink
+              href="#beneficios"
+              variant="secondary"
+              className="min-h-14 border-white/40 bg-white/92 text-medical-900 hover:bg-white"
+            >
               Ver beneficios
             </ButtonLink>
           </div>
-          <div className="mt-10 grid max-w-2xl gap-3 sm:grid-cols-3">
-            {[
-              ["3%", "descuento por ley"],
-              ["5", "formas de acceder a ordenes"],
-              ["+ red", "regional y nacional"],
-            ].map(([value, label]) => (
-              <div
-                className="rounded-3xl border border-white bg-white/75 p-4 shadow-card backdrop-blur"
-                key={label}
-              >
-                <p className="text-2xl font-bold text-medical-800">{value}</p>
-                <p className="mt-1 text-sm text-slate-600">{label}</p>
-              </div>
-            ))}
-          </div>
         </div>
 
-        <div className="relative">
-          <div className="absolute -inset-5 rounded-[2rem] bg-aqua-200/30 blur-3xl" />
-          <div className="relative overflow-hidden rounded-[2rem] bg-white p-3 shadow-soft">
-            <div className="relative h-[420px] w-full overflow-hidden rounded-[1.45rem] sm:h-[540px]">
-              <Image
-              alt="Profesional de salud realizando una consulta medica familiar"
-                className="object-cover"
-                fill
-                priority
-                sizes="(min-width: 1024px) 48vw, 100vw"
-              src="https://images.pexels.com/photos/19957216/pexels-photo-19957216.jpeg?auto=compress&cs=tinysrgb&w=1400"
-              />
+        <div className="mt-8 grid gap-3 sm:max-w-3xl sm:grid-cols-3 lg:mt-12">
+          {[
+            ["3%", "descuento por ley"],
+            ["Gestor", "personal y familiar"],
+            ["Red", "regional y nacional"],
+          ].map(([value, label]) => (
+            <div
+              className="rounded-3xl border border-white/18 bg-white/14 p-4 shadow-card backdrop-blur-md"
+              key={label}
+            >
+              <p className="text-2xl font-bold text-white">{value}</p>
+              <p className="mt-1 text-sm font-medium text-white/78">{label}</p>
             </div>
-            <div className="absolute bottom-7 left-7 right-7 rounded-3xl bg-white/92 p-5 shadow-card backdrop-blur">
-              <p className="text-sm font-bold uppercase tracking-[0.16em] text-aqua-700">
-                Gestor personal
-              </p>
-              <p className="mt-2 text-lg font-bold text-medical-900">
-                Acompanamiento para autorizar, consultar y resolver mas simple.
-              </p>
-            </div>
-          </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function QuickAccess() {
+  const actions = [
+    {
+      title: "Hablar con un asesor",
+      text: "Recibi orientacion para afiliarte.",
+      href: whatsappUrl,
+      icon: "whatsapp",
+    },
+    {
+      title: "Comparar planes",
+      text: "Medical Giss, Plus y Plus+.",
+      href: "#planes",
+      icon: "receipt",
+    },
+    {
+      title: "Ver prestadores",
+      text: "Cartilla regional y nacional.",
+      href: "#prestadores",
+      icon: "building",
+    },
+  ];
+
+  return (
+    <section className="relative z-20 -mt-10 pb-12 sm:-mt-14">
+      <div className="section-shell">
+        <div className="grid gap-3 rounded-[2rem] border border-medical-100 bg-white p-3 shadow-soft sm:grid-cols-3 sm:p-4">
+          {actions.map((action) => (
+            <a
+              className="focus-ring group flex items-center gap-4 rounded-[1.4rem] bg-medical-50/70 p-4 transition hover:bg-aqua-50"
+              href={action.href}
+              key={action.title}
+            >
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-medical-700 shadow-card transition group-hover:bg-aqua-100 group-hover:text-aqua-800">
+                <Icon name={action.icon as never} className="h-5 w-5" />
+              </span>
+              <span>
+                <span className="block text-sm font-bold text-medical-900">{action.title}</span>
+                <span className="mt-1 block text-xs leading-5 text-slate-600">{action.text}</span>
+              </span>
+            </a>
+          ))}
         </div>
       </div>
     </section>
@@ -109,24 +154,30 @@ function Hero() {
 
 function Benefits() {
   return (
-    <section id="beneficios" className="bg-white py-20 sm:py-24">
+    <section id="beneficios" className="bg-white py-14 sm:py-24">
       <div className="section-shell">
         <SectionHeading
           eyebrow="Por que Medical Giss"
           title="Beneficios pensados para que tu cobertura rinda mas"
           text="Una propuesta cercana, con convenios, reintegros y apoyo personalizado para simplificar el acceso a la atencion."
         />
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {benefits.map((benefit) => (
             <article
-              className="card-border rounded-3xl bg-white p-6 shadow-card transition hover:-translate-y-1 hover:shadow-soft"
+              className="card-border rounded-3xl bg-white p-5 shadow-card transition hover:-translate-y-1 hover:shadow-soft sm:p-6"
               key={benefit.title}
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-medical-50 text-medical-700">
-                <Icon name={benefit.icon as never} className="h-5 w-5" />
+              <div className="flex items-start gap-4 lg:block">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-medical-50 text-medical-700">
+                  <Icon name={benefit.icon as never} className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-medical-900 lg:mt-5 lg:text-lg">
+                    {benefit.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-600 lg:mt-3">{benefit.text}</p>
+                </div>
               </div>
-              <h3 className="mt-5 text-lg font-bold text-medical-900">{benefit.title}</h3>
-              <p className="mt-3 text-sm leading-6 text-slate-600">{benefit.text}</p>
             </article>
           ))}
         </div>
@@ -144,9 +195,10 @@ function PersonalManager() {
   ];
 
   return (
-    <section className="bg-medical-50 py-20 sm:py-24">
+    <section className="bg-medical-50 py-14 sm:py-24">
       <div className="section-shell grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr]">
-        <div className="rounded-[2rem] bg-medical-900 p-8 text-white shadow-soft sm:p-10">
+        <div className="relative overflow-hidden rounded-[2rem] bg-medical-900 p-7 text-white shadow-soft sm:p-10">
+          <div className="absolute right-0 top-0 h-full w-28 bg-aqua-300/10" />
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-aqua-200">
             Gestor personal y familiar
           </p>
@@ -166,15 +218,15 @@ function PersonalManager() {
             ))}
           </div>
         </div>
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2">
           {[
             ["Ordenes", "Gestiona autorizaciones y consultas con menos vueltas."],
             ["Familia", "Un mismo acompanamiento para tu grupo familiar."],
             ["Prestadores", "Orientacion para elegir donde atenderte segun tu necesidad."],
             ["Seguimiento", "Ayuda para reintegros y prestaciones especiales."],
           ].map(([title, text]) => (
-            <div className="card-border rounded-3xl bg-white p-6 shadow-card" key={title}>
-              <p className="text-3xl font-bold text-medical-700">{title}</p>
+            <div className="card-border rounded-3xl bg-white p-5 shadow-card sm:p-6" key={title}>
+              <p className="text-2xl font-bold text-medical-700 sm:text-3xl">{title}</p>
               <p className="mt-3 leading-7 text-slate-600">{text}</p>
             </div>
           ))}
@@ -186,17 +238,17 @@ function PersonalManager() {
 
 function Services() {
   return (
-    <section id="servicios" className="bg-white py-20 sm:py-24">
+    <section id="servicios" className="bg-white py-14 sm:py-24">
       <div className="section-shell">
         <SectionHeading
           eyebrow="Nuestros servicios"
           title="Red medica, alta complejidad y beneficios en un solo lugar"
           text="Medical Giss combina prestadores locales, convenios nacionales y acompanamiento personalizado."
         />
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
           {services.map((service) => (
             <article
-              className="card-border rounded-3xl bg-gradient-to-br from-white to-medical-50/70 p-7 shadow-card"
+              className="card-border rounded-3xl bg-gradient-to-br from-white to-medical-50/70 p-5 shadow-card sm:p-7"
               key={service.title}
             >
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-aqua-100 text-aqua-800">
@@ -217,19 +269,19 @@ function Services() {
 
 function Plans() {
   return (
-    <section id="planes" className="bg-medical-50 py-20 sm:py-24">
+    <section id="planes" className="bg-medical-50 py-14 sm:py-24">
       <div className="section-shell">
         <SectionHeading
           eyebrow="Nuestros planes"
-          title="Elegí la cobertura que mejor acompaña a tu familia"
+          title="Elegi la cobertura que mejor acompaña a tu familia"
           text="Planes claros, con gestor de prestaciones, bonificaciones, reintegros y acceso a prestadores de referencia."
         />
-        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+        <div className="mt-10 grid gap-5 lg:grid-cols-3">
           {plans.map((plan) => (
             <article
-              className={`relative rounded-[2rem] p-7 shadow-card ${
+              className={`relative rounded-[2rem] p-6 shadow-card sm:p-7 ${
                 plan.featured
-                  ? "bg-medical-800 text-white ring-4 ring-aqua-200"
+                  ? "bg-gradient-to-br from-medical-900 to-medical-700 text-white ring-4 ring-aqua-200"
                   : "card-border bg-white text-medical-900"
               }`}
               key={plan.name}
