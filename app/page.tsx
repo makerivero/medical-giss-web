@@ -45,29 +45,18 @@ function Hero() {
   return (
     <section
       id="inicio"
-      className="relative min-h-[760px] bg-medical-950 pt-16 text-white sm:min-h-[820px] sm:pt-20"
+      className="mesh-bg relative pt-20 sm:pt-28"
     >
-      <Image
-        alt="Profesional de salud acompanando una consulta familiar"
-        className="object-cover object-[58%_center]"
-        fill
-        priority
-        sizes="100vw"
-        src={heroImageUrl}
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-medical-950/65 via-medical-900/35 to-medical-950/92 lg:bg-gradient-to-r lg:from-medical-950/92 lg:via-medical-900/62 lg:to-medical-950/20" />
-      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#f8fcff] to-transparent" />
-
-      <div className="section-shell relative z-10 flex min-h-[700px] flex-col justify-end pb-10 pt-10 sm:min-h-[740px] lg:justify-center lg:pb-24">
-        <div className="max-w-3xl">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/14 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-aqua-100 backdrop-blur-md sm:text-sm">
+      <div className="section-shell grid items-center gap-9 pb-14 lg:min-h-[720px] lg:grid-cols-[0.95fr_1.05fr] lg:gap-12 lg:pb-20">
+        <div className="max-w-2xl">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-aqua-200 bg-white/85 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-aqua-800 shadow-sm backdrop-blur sm:text-sm">
             <Icon name="heart" className="h-4 w-4" />
             Salud cercana en San Luis
           </div>
-          <h1 className="max-w-4xl text-4xl font-bold leading-[1.04] tracking-normal text-white sm:text-6xl lg:text-7xl">
+          <h1 className="text-4xl font-bold leading-[1.04] tracking-normal text-medical-900 sm:text-6xl lg:text-7xl">
             Tus aportes tienen mas valor
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-7 text-white/88 sm:text-xl sm:leading-8">
+          <p className="mt-5 text-base leading-7 text-slate-600 sm:text-xl sm:leading-8">
             Cobertura medica con amplia red de prestadores, gestor personal y
             beneficios para vos y tu familia.
           </p>
@@ -75,30 +64,61 @@ function Hero() {
             <ButtonLink href="#afiliarme" icon="arrow" className="min-h-14 text-base">
               Quiero afiliarme
             </ButtonLink>
-            <ButtonLink
-              href="#beneficios"
-              variant="secondary"
-              className="min-h-14 border-white/40 bg-white/92 text-medical-900 hover:bg-white"
-            >
-              Ver beneficios
+            <ButtonLink href="#prestadores" variant="secondary" className="min-h-14 text-base">
+              Ver prestadores
             </ButtonLink>
+          </div>
+
+          <div className="mt-8 grid gap-3 sm:grid-cols-3">
+            {[
+              ["3%", "descuento por ley"],
+              ["Gestor", "personal y familiar"],
+              ["Red", "regional y nacional"],
+            ].map(([value, label]) => (
+              <div
+                className="rounded-3xl border border-white bg-white/75 p-4 shadow-card backdrop-blur"
+                key={label}
+              >
+                <p className="text-2xl font-bold text-medical-800">{value}</p>
+                <p className="mt-1 text-sm font-medium text-slate-600">{label}</p>
+              </div>
+            ))}
           </div>
         </div>
 
-        <div className="mt-8 grid gap-3 sm:max-w-3xl sm:grid-cols-3 lg:mt-12">
-          {[
-            ["3%", "descuento por ley"],
-            ["Gestor", "personal y familiar"],
-            ["Red", "regional y nacional"],
-          ].map(([value, label]) => (
-            <div
-              className="rounded-3xl border border-white/18 bg-white/14 p-4 shadow-card backdrop-blur-md"
-              key={label}
-            >
-              <p className="text-2xl font-bold text-white">{value}</p>
-              <p className="mt-1 text-sm font-medium text-white/78">{label}</p>
+        <div className="relative">
+          <div className="absolute -right-8 -top-8 hidden h-40 w-40 rounded-full bg-aqua-200/50 blur-3xl sm:block" />
+          <div className="relative rounded-[2rem] border border-white bg-white p-3 shadow-soft">
+            <div className="relative h-[260px] overflow-hidden rounded-[1.45rem] sm:h-[420px] lg:h-[520px]">
+              <Image
+                alt="Profesional de salud acompanando una consulta familiar"
+                className="object-cover object-[58%_center]"
+                fill
+                priority
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                src={heroImageUrl}
+              />
             </div>
-          ))}
+            <div className="mt-3 grid gap-3 sm:grid-cols-[1fr_auto] sm:items-center">
+              <div className="rounded-3xl bg-medical-50 p-4">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-aqua-700">
+                  Gestor personal
+                </p>
+                <p className="mt-1 text-sm font-bold leading-6 text-medical-900 sm:text-base">
+                  Acompanamiento para autorizar, consultar y resolver mas simple.
+                </p>
+              </div>
+              <a
+                className="focus-ring inline-flex h-12 items-center justify-center gap-2 rounded-full bg-aqua-500 px-5 text-sm font-bold text-white shadow-card transition hover:bg-aqua-600"
+                href={whatsappUrl}
+                rel="noreferrer"
+                target="_blank"
+              >
+                <Icon name="whatsapp" className="h-4 w-4" />
+                WhatsApp
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -128,7 +148,7 @@ function QuickAccess() {
   ];
 
   return (
-    <section className="relative z-20 -mt-10 pb-12 sm:-mt-14">
+    <section className="relative z-20 bg-[#f8fcff] pb-12">
       <div className="section-shell">
         <div className="grid gap-3 rounded-[2rem] border border-medical-100 bg-white p-3 shadow-soft sm:grid-cols-3 sm:p-4">
           {actions.map((action) => (
