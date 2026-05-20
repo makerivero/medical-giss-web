@@ -10,10 +10,10 @@ export function Footer() {
         <div>
           <Image
             alt="Medical Giss"
-            className="h-12 w-auto rounded-xl bg-white px-2 py-1"
-            height={64}
-            src="/logo-medical-giss.svg"
-            width={220}
+            className="h-14 w-auto rounded-xl bg-white px-3 py-2 object-contain"
+            height={60}
+            src="/medical-giss-logo.png"
+            width={142}
           />
           <p className="mt-5 max-w-md text-sm leading-7 text-medical-100">
             Cobertura y servicios medicos con gestor personal, red de prestadores

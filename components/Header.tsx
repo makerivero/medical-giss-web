@@ -21,11 +21,11 @@ export function Header() {
         >
           <Image
             alt="Medical Giss"
-            className="h-12 w-auto"
-            height={64}
+            className="h-12 w-auto object-contain"
             priority
-            src="/logo-medical-giss.svg"
-            width={220}
+            src="/medical-giss-logo.png"
+            width={142}
+            height={60}
           />
         </Link>
 
